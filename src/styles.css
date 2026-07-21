@@ -1,0 +1,330 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-page: var(--page);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-warm: var(--warm);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-hairline: var(--hairline);
+  --color-ember: var(--ember);
+
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Newsreader', ui-serif, Georgia, serif;
+}
+
+:root {
+  --radius: 0.875rem;
+
+  --page: oklch(0.985 0.002 90);
+  --paper: oklch(0.99 0.002 90);
+  --warm: oklch(0.965 0.004 80);
+  --ink: oklch(0.18 0.005 270);
+
+  --background: var(--page);
+  --foreground: var(--ink);
+
+  --card: oklch(1 0 0);
+  --card-foreground: var(--ink);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--ink);
+
+  --primary: var(--ink);
+  --primary-foreground: var(--page);
+  --secondary: oklch(0.96 0.003 90);
+  --secondary-foreground: var(--ink);
+  --muted: oklch(0.955 0.003 90);
+  --muted-foreground: oklch(0.5 0.008 270);
+  --accent: oklch(0.93 0.008 80);
+  --accent-foreground: var(--ink);
+
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --border: oklch(0.92 0.004 90);
+  --hairline: oklch(0.9 0.004 90);
+  --input: oklch(0.94 0.004 90);
+  --ring: oklch(0.7 0.008 270);
+
+  /* Emotional accent — soft ember for streaks, mood pulses, anniversary */
+  --ember: oklch(0.72 0.16 55);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html, body {
+    background-color: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.015em;
+  }
+}
+
+@utility no-scrollbar {
+  &::-webkit-scrollbar { display: none; }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@utility tab-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@utility eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(0.92); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up { animation: fade-up 0.5s cubic-bezier(0.19, 1, 0.22, 1) both; }
+.animate-pulse-soft { animation: pulse-soft 2.4s ease-in-out infinite; }
+
+/* ───────────────────────── Theme overrides ─────────────────────────
+   Each block redefines the base tokens; @theme inline mappings cascade
+   so every existing utility (bg-page, text-ink, bg-paper, ring-hairline,
+   bg-ember, etc.) re-skins automatically. No component edits required. */
+
+[data-theme="dark-academia"] {
+  --page: #1c140c;
+  --paper: #2a1f14;
+  --warm: #241a10;
+  --ink: #f3e3c2;
+  --card: #2a1f14;
+  --card-foreground: #f3e3c2;
+  --popover: #2a1f14;
+  --popover-foreground: #f3e3c2;
+  --primary: #f3e3c2;
+  --primary-foreground: #1c140c;
+  --secondary: #3a2b1c;
+  --secondary-foreground: #f3e3c2;
+  --muted: #3a2b1c;
+  --muted-foreground: #b59a6a;
+  --accent: #4a3520;
+  --accent-foreground: #f3e3c2;
+  --border: #3a2b1c;
+  --hairline: #463526;
+  --input: #3a2b1c;
+  --ring: #c89a55;
+  --ember: #c89a55;
+}
+
+[data-theme="nature"] {
+  --page: #f0f2ea;
+  --paper: #fafbf5;
+  --warm: #ecf0e2;
+  --ink: #1f2e22;
+  --card: #fafbf5;
+  --card-foreground: #1f2e22;
+  --popover: #fafbf5;
+  --popover-foreground: #1f2e22;
+  --primary: #1f2e22;
+  --primary-foreground: #fafbf5;
+  --secondary: #e2e8d2;
+  --secondary-foreground: #1f2e22;
+  --muted: #e2e8d2;
+  --muted-foreground: #5b6b50;
+  --accent: #d3ddc0;
+  --accent-foreground: #1f2e22;
+  --border: #d3ddc0;
+  --hairline: #c8d3b4;
+  --input: #d3ddc0;
+  --ring: #5a7a4a;
+  --ember: #5a7a4a;
+}
+
+[data-theme="y2k"] {
+  --page: #eaf2ff;
+  --paper: #ffffff;
+  --warm: #f0e7ff;
+  --ink: #1a1740;
+  --card: #ffffff;
+  --card-foreground: #1a1740;
+  --popover: #ffffff;
+  --popover-foreground: #1a1740;
+  --primary: #1a1740;
+  --primary-foreground: #ffffff;
+  --secondary: #dde7ff;
+  --secondary-foreground: #1a1740;
+  --muted: #dde7ff;
+  --muted-foreground: #5a5a8a;
+  --accent: #ffd6ec;
+  --accent-foreground: #1a1740;
+  --border: #cfd8ff;
+  --hairline: #c4cffa;
+  --input: #dde7ff;
+  --ring: #ff5fa2;
+  --ember: #ff5fa2;
+}
+
+[data-theme="hero"] {
+  --page: #fffbe6;
+  --paper: #ffffff;
+  --warm: #fff3c4;
+  --ink: #0b1b3a;
+  --card: #ffffff;
+  --card-foreground: #0b1b3a;
+  --popover: #ffffff;
+  --popover-foreground: #0b1b3a;
+  --primary: #0b1b3a;
+  --primary-foreground: #fffbe6;
+  --secondary: #ffe9a8;
+  --secondary-foreground: #0b1b3a;
+  --muted: #ffe9a8;
+  --muted-foreground: #6b5a18;
+  --accent: #ffd23f;
+  --accent-foreground: #0b1b3a;
+  --border: #f0d878;
+  --hairline: #e8c84a;
+  --input: #ffe9a8;
+  --ring: #e8362b;
+  --ember: #e8362b;
+}
+
+[data-theme="doll-house"] {
+  --page: #fff1f6;
+  --paper: #ffffff;
+  --warm: #ffe4ee;
+  --ink: #46172e;
+  --card: #ffffff;
+  --card-foreground: #46172e;
+  --popover: #ffffff;
+  --popover-foreground: #46172e;
+  --primary: #46172e;
+  --primary-foreground: #ffffff;
+  --secondary: #ffd6e6;
+  --secondary-foreground: #46172e;
+  --muted: #ffd6e6;
+  --muted-foreground: #9a5476;
+  --accent: #ffc2dc;
+  --accent-foreground: #46172e;
+  --border: #ffc2dc;
+  --hairline: #ffb3d1;
+  --input: #ffd6e6;
+  --ring: #ff66a8;
+  --ember: #ff66a8;
+}
+
+[data-theme="cute-blob"] {
+  --page: #f4f8ff;
+  --paper: #ffffff;
+  --warm: #eaf2ff;
+  --ink: #22324f;
+  --card: #ffffff;
+  --card-foreground: #22324f;
+  --popover: #ffffff;
+  --popover-foreground: #22324f;
+  --primary: #22324f;
+  --primary-foreground: #ffffff;
+  --secondary: #e1ecff;
+  --secondary-foreground: #22324f;
+  --muted: #e1ecff;
+  --muted-foreground: #6680a8;
+  --accent: #d2e6ff;
+  --accent-foreground: #22324f;
+  --border: #d2e6ff;
+  --hairline: #c0d8f5;
+  --input: #e1ecff;
+  --ring: #7ec4ff;
+  --ember: #7ec4ff;
+}
+
+[data-theme="retro-toon"] {
+  --page: #fff7e8;
+  --paper: #ffffff;
+  --warm: #fff0d2;
+  --ink: #1a1a1a;
+  --card: #ffffff;
+  --card-foreground: #1a1a1a;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a1a;
+  --primary: #1a1a1a;
+  --primary-foreground: #fff7e8;
+  --secondary: #ffe5b8;
+  --secondary-foreground: #1a1a1a;
+  --muted: #ffe5b8;
+  --muted-foreground: #7a5a20;
+  --accent: #ffd28a;
+  --accent-foreground: #1a1a1a;
+  --border: #1a1a1a;
+  --hairline: #f0c060;
+  --input: #ffe5b8;
+  --ring: #ff8a1f;
+  --ember: #ff8a1f;
+}
+
+[data-theme="anti-hero"] {
+  --page: #0c0c0e;
+  --paper: #15151a;
+  --warm: #111115;
+  --ink: #f1efea;
+  --card: #15151a;
+  --card-foreground: #f1efea;
+  --popover: #15151a;
+  --popover-foreground: #f1efea;
+  --primary: #f1efea;
+  --primary-foreground: #0c0c0e;
+  --secondary: #1f1f25;
+  --secondary-foreground: #f1efea;
+  --muted: #1f1f25;
+  --muted-foreground: #8a8a92;
+  --accent: #25252c;
+  --accent-foreground: #f1efea;
+  --border: #25252c;
+  --hairline: #2c2c34;
+  --input: #1f1f25;
+  --ring: #e23939;
+  --ember: #e23939;
+}
+
